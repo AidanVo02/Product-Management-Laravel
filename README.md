@@ -1,33 +1,57 @@
-# TailAdmin Laravel Starter Kit
+# Product Management Laravel
 
-This starter kit is based on [TailAdmin Laravel - Free Laravel Dashboard](https://github.com/TailAdmin/tailadmin-laravel).
+Laravel dashboard project with an AI chat page powered by Gemini.
 
-We decided to merge our [LaravelDaily/starter-kit](https://github.com/LaravelDaily/starter-kit) with TailAdmin components.
+## Requirements
 
-As a result, you get full **simple** Laravel Auth (*login, register, forget password, profile*), styled as TailAdmin.
+- PHP 8.4+
+- Composer
+- Node.js 22+
+- SQLite or MySQL
 
-![](https://laraveldaily.com/uploads/2025/11/tailadmin-starter-kit-profile.png)
+## Setup
 
-![](https://laraveldaily.com/uploads/2025/11/tailadmin-starter-kit-login.png)
+1. Install dependencies:
 
-The main point is no React/Vue/Livewire required. Only Blade and Tailwind.
-
-Also, you're getting an example table/form with two-level menu on the sidebar to manage Users.
-
-![](https://laraveldaily.com/uploads/2025/12/tailadmin-starter-kit-users-list.png)
-
-![](https://laraveldaily.com/uploads/2025/12/tailadmin-starter-kit-user-edit.png)
-
----
-
-## How to use
-
-To use this kit, you can install it using:
-
-```
-laravel new --using=laraveldaily/tailadmin-starter-kit
+```bash
+composer install
+npm install
 ```
 
-From there, you can modify the kit to your needs and add more pages.
+2. Create your environment file:
 
-For more components, TailAdmin theme also has a [Pro version](https://checkout.tailadmin.com/buy/ed68b4bb-f0c6-4d20-a241-d3a5a81b0f25?aff=EEK4LN) (*affiliate link to support my work*) with 500+ components and dashboard variants.
+```bash
+cp .env.example .env
+php artisan key:generate
+```
+
+3. Fill in your database and AI settings in `.env`:
+
+- `DB_CONNECTION`
+- `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` if you use MySQL
+- `GEMINI_API_KEY`
+- `GEMINI_MODEL`
+
+4. Run migrations:
+
+```bash
+php artisan migrate
+```
+
+5. Start the app:
+
+```bash
+npm run dev
+php artisan serve
+```
+
+## Useful Routes
+
+- `/dashboard` - main dashboard
+- `/chat` - full AI chat page
+- `/chat/send` - chat API endpoint
+
+## Notes
+
+- `.env` is intentionally ignored from git.
+- GitHub Actions workflows live in `.github/workflows` and run lint/tests on push and pull request.
