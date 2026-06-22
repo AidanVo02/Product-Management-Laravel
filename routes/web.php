@@ -1,9 +1,11 @@
 <?php
 
-use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ArticleController;
+use App\Http\Controllers\CartController;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ChatController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\Settings\ProfileController;
 use App\Http\Controllers\UserController;
@@ -30,6 +32,15 @@ Route::middleware(['auth'])->group(function () {
         Route::get('orders', [OrderController::class, 'index'])->name('orders.index');
         Route::get('orders/{order}', [OrderController::class, 'show'])->name('orders.show');
         Route::put('orders/{order}/status', [OrderController::class, 'updateStatus'])->name('orders.status.update');
+
+        Route::get('cart', [CartController::class, 'index'])->name('cart.index');
+        Route::post('cart/items', [CartController::class, 'store'])->name('cart.items.store');
+        Route::put('cart/items/{product}', [CartController::class, 'update'])->name('cart.items.update');
+        Route::delete('cart/items/{product}', [CartController::class, 'destroy'])->name('cart.items.destroy');
+        Route::delete('cart', [CartController::class, 'clear'])->name('cart.clear');
+        Route::post('cart/checkout', [CartController::class, 'checkout'])->name('cart.checkout');
+        Route::get('payments/{order}', [PaymentController::class, 'show'])->name('payments.show');
+        Route::post('payments/{order}/confirm', [PaymentController::class, 'confirm'])->name('payments.confirm');
     });
 
     Route::middleware(['role:admin'])->group(function () {

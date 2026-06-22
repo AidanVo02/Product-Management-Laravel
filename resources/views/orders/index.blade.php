@@ -53,7 +53,7 @@
 
         <div class="overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-white/[0.03]">
             <div class="max-w-full overflow-x-auto custom-scrollbar">
-                <table class="w-full min-w-[1000px]">
+                <table class="w-full min-w-[1120px]">
                     <thead>
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <th class="px-5 py-3 text-left sm:px-6">Order</th>
@@ -61,6 +61,7 @@
                             <th class="px-5 py-3 text-left sm:px-6">Ordered At</th>
                             <th class="px-5 py-3 text-left sm:px-6">Total</th>
                             <th class="px-5 py-3 text-left sm:px-6">Status</th>
+                            <th class="px-5 py-3 text-left sm:px-6">Payment</th>
                             <th class="px-5 py-3 text-left sm:px-6">Action</th>
                         </tr>
                     </thead>
@@ -83,6 +84,14 @@
                                     </span>
                                 </td>
                                 <td class="px-5 py-4 sm:px-6">
+                                    <div class="space-y-2">
+                                        <span class="inline-flex rounded-full px-3 py-1 text-xs font-medium capitalize {{ $order->payment_status === 'paid' ? 'bg-green-50 text-green-700 dark:bg-green-500/10 dark:text-green-400' : 'bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-400' }}">
+                                            {{ $order->payment_status }}
+                                        </span>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400">{{ str_replace('_', ' ', $order->payment_method ?? 'N/A') }}</p>
+                                    </div>
+                                </td>
+                                <td class="px-5 py-4 sm:px-6">
                                     <div class="flex flex-col gap-2">
                                         <a href="{{ route('orders.show', $order) }}" class="text-sm font-medium text-brand-600 hover:text-brand-700">View detail</a>
                                         <span class="text-xs text-gray-400 dark:text-gray-500">Update status in detail page</span>
@@ -91,7 +100,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="px-5 py-8 text-center text-sm text-gray-500 dark:text-gray-400">No orders found.</td>
+                                <td colspan="7" class="px-5 py-8 text-center text-sm text-gray-500 dark:text-gray-400">No orders found.</td>
                             </tr>
                         @endforelse
                     </tbody>

@@ -18,6 +18,18 @@ class Order extends Model
         'cancelled',
     ];
 
+    public const PAYMENT_STATUSES = [
+        'pending',
+        'paid',
+        'failed',
+    ];
+
+    public const PAYMENT_METHODS = [
+        'mock_card',
+        'mock_wallet',
+        'bank_transfer',
+    ];
+
     protected $fillable = [
         'order_number',
         'customer_name',
@@ -25,6 +37,10 @@ class Order extends Model
         'customer_phone',
         'shipping_address',
         'status',
+        'payment_status',
+        'payment_method',
+        'transaction_id',
+        'paid_at',
         'ordered_at',
         'total_amount',
     ];
@@ -33,6 +49,7 @@ class Order extends Model
     {
         return [
             'ordered_at' => 'datetime',
+            'paid_at' => 'datetime',
             'total_amount' => 'decimal:2',
         ];
     }

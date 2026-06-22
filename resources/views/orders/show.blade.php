@@ -74,6 +74,28 @@
                 </div>
 
                 <div class="rounded-xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-white/[0.03]">
+                    <h3 class="text-base font-semibold text-gray-800 dark:text-white/90">Payment</h3>
+                    <dl class="mt-4 space-y-3 text-sm">
+                        <div>
+                            <dt class="text-gray-500 dark:text-gray-400">Payment status</dt>
+                            <dd class="mt-1 font-medium text-gray-800 dark:text-white/90">{{ ucfirst($order->payment_status ?? 'pending') }}</dd>
+                        </div>
+                        <div>
+                            <dt class="text-gray-500 dark:text-gray-400">Method</dt>
+                            <dd class="mt-1 font-medium text-gray-800 dark:text-white/90">{{ str_replace('_', ' ', $order->payment_method ?? 'N/A') }}</dd>
+                        </div>
+                        <div>
+                            <dt class="text-gray-500 dark:text-gray-400">Transaction ID</dt>
+                            <dd class="mt-1 font-medium text-gray-800 dark:text-white/90">{{ $order->transaction_id ?? 'N/A' }}</dd>
+                        </div>
+                        <div>
+                            <dt class="text-gray-500 dark:text-gray-400">Paid at</dt>
+                            <dd class="mt-1 font-medium text-gray-800 dark:text-white/90">{{ $order->paid_at?->format('Y-m-d H:i') ?? 'Not paid yet' }}</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <div class="rounded-xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-white/[0.03]">
                     <h3 class="text-base font-semibold text-gray-800 dark:text-white/90">Customer Information</h3>
                     <dl class="mt-4 space-y-3 text-sm">
                         <div>

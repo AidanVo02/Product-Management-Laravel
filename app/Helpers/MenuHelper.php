@@ -14,6 +14,11 @@ class MenuHelper
                 'name' => 'Dashboard',
                 'path' => route('dashboard', absolute: false),
             ],
+            [
+                'icon' => 'support-ticket',
+                'name' => 'Cart',
+                'path' => route('cart.index', absolute: false),
+            ],
         ];
     }
 
@@ -35,7 +40,7 @@ class MenuHelper
                 ],
             ];
 
-            // Thêm menu Catalog cho admin
+            // ThÃƒÆ’Ã‚Âªm catalog menu for admin
             $items[] = [
                 'icon' => 'ecommerce',
                 'name' => 'Catalog',
