@@ -2,6 +2,9 @@
 
 namespace App\Ai\Agents;
 
+use App\Ai\Tools\GetProductDetails;
+use App\Ai\Tools\ListCategories;
+use App\Ai\Tools\SearchProducts;
 use Illuminate\Support\Stringable;
 use Laravel\Ai\Contracts\Agent;
 use Laravel\Ai\Contracts\Conversational;
@@ -34,6 +37,10 @@ class SupportBot implements Agent, Conversational, HasTools
 
     public function tools(): iterable
     {
-        return [];
+        return [
+            new SearchProducts(),
+            new ListCategories(),
+            new GetProductDetails(),
+        ];
     }
 }

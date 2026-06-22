@@ -874,3 +874,6 @@ pre[class*='language-'] {
         fill: none !important;
     }
 }
+[x-cloak] {
+  display: none !important;
+}

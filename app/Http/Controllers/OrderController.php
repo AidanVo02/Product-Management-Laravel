@@ -27,21 +27,8 @@ class OrderController extends Controller
             ->when($request->filled('from_date'), fn($query) => $query->whereDate('ordered_at', '>=', $request->date('from_date')))
             ->when($request->filled('to_date'), fn($query) => $query->whereDate('ordered_at', '<=', $request->date('to_date')))
             ->when($request->filled('status'), fn($query) => $query->where('status', $request->string('status')))
-            // ->orderByDesc('ordered_at')
-            // ->paginate(10)
-            // ->withQueryString();
-            ->orderByRaw("
-                CASE
-                    WHEN status = 'pending' AND ordered_at <= NOW() - INTERVAL 2 DAY THEN 0
-                    WHEN status = 'pending' THEN 1
-                    WHEN status = 'processing' THEN 2
-                    WHEN status = 'shipped' THEN 3
-                    WHEN status = 'completed' THEN 4
-                    WHEN status = 'cancelled' THEN 5
-                    ELSE 6
-                END
-            ")
-            ->orderByDesc('ordered_at', 'asc')
+            ->orderByDesc('ordered_at')
+            ->orderByDesc('id')
             ->paginate(10)
             ->withQueryString();
 

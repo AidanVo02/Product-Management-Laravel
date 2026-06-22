@@ -2,9 +2,9 @@
 
 namespace App\Http\Requests;
 
+use App\Models\User;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
-use App\Models\User;
 
 class UpdateUserRequest extends FormRequest
 {
@@ -28,6 +28,12 @@ class UpdateUserRequest extends FormRequest
             'email' => ['required', 'email', 'max:255', Rule::unique(User::class)->ignore($this->user->id)],
             'role' => ['required', Rule::in(['admin', 'editor', 'user'])],
             'is_active' => ['required', 'boolean'],
+            'full_name' => ['nullable', 'string', 'max:100'],
+            'gender' => ['nullable', 'string', 'max:20'],
+            'phone' => ['nullable', 'string', 'max:20'],
+            'address' => ['nullable', 'string', 'max:255'],
+            'avatar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'birthday' => ['nullable', 'date'],
         ];
     }
 }

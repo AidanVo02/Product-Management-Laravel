@@ -1,4 +1,5 @@
 @php
+    $modal = $modal ?? false;
     $isEdit = $product->exists;
     $imageUrl = $product->exists ? $product->imageUrl() : null;
 @endphp
@@ -13,6 +14,10 @@
     @csrf
     @if ($isEdit)
         @method('PUT')
+    @endif
+
+    @if ($modal)
+        <input type="hidden" name="modal_type" value="product">
     @endif
 
     @if ($errors->any())
@@ -57,7 +62,7 @@
                 <option value="0" @selected((string) old('is_active', (int) $product->is_active) === '0')>Inactive</option>
             </select>
             <!-- @error('is_active')
-                <p class="mt-1.5 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+                <p class="mt-1.5 text-sm text-red-600 dark:text-gray-400">{{ $message }}</p>
             @enderror -->
         </div>
         <div>
@@ -77,7 +82,7 @@
             class="dark:bg-dark-900 shadow-theme-xs focus:border-brand-300 focus:ring-brand-500/10 dark:focus:border-brand-800 w-full rounded-lg border border-gray-300 bg-transparent px-4 py-2.5 text-sm text-gray-800 focus:ring-3 focus:outline-hidden dark:border-gray-700 dark:bg-gray-900 dark:text-white/90"
         >{{ old('description', $product->description) }}</textarea>
         <!-- @error('description')
-            <p class="mt-1.5 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+            <p class="mt-1.5 text-sm text-red-600 dark:text-gray-400">{{ $message }}</p>
         @enderror -->
     </div>
 
@@ -96,7 +101,7 @@
             </div>
         @endif
         <!-- @error('image')
-            <p class="mt-1.5 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+            <p class="mt-1.5 text-sm text-red-600 dark:text-gray-400">{{ $message }}</p>
         @enderror -->
     </div>
 
@@ -104,11 +109,21 @@
         <button type="submit" class="bg-brand-500 hover:bg-brand-600 rounded-lg px-4 py-3 text-sm font-medium text-white">
             {{ $isEdit ? 'Update Product' : 'Create Product' }}
         </button>
-        <a
-            href="{{ route('products.index') }}"
-            class="inline-flex items-center justify-center rounded-lg border border-gray-300 bg-white px-5 py-3 text-sm font-medium text-gray-700 shadow-theme-xs transition hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-white/[0.03]"
-        >
-            Cancel
-        </a>
+        @if ($modal)
+            <button
+                type="button"
+                @click="showProductModal = false"
+                class="inline-flex items-center justify-center rounded-lg border border-gray-300 bg-white px-5 py-3 text-sm font-medium text-gray-700 shadow-theme-xs transition hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-white/[0.03]"
+            >
+                Cancel
+            </button>
+        @else
+            <a
+                href="{{ route('products.index') }}"
+                class="inline-flex items-center justify-center rounded-lg border border-gray-300 bg-white px-5 py-3 text-sm font-medium text-gray-700 shadow-theme-xs transition hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-white/[0.03]"
+            >
+                Cancel
+            </a>
+        @endif
     </div>
 </form>
