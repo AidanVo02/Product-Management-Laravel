@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\UpdateOrderStatusRequest;
+use App\Mail\OrderStatusUpdatedMail;
 use App\Models\Order;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\View\View;
 
 class OrderController extends Controller
@@ -51,7 +53,17 @@ class OrderController extends Controller
 
     public function updateStatus(UpdateOrderStatusRequest $request, Order $order): RedirectResponse
     {
-        $order->update($request->validated());
+        $validated = $request->validated();
+        $oldStatus = $order->status;
+        $newStatus = $validated['status'];
+
+        if ($oldStatus !== $newStatus) {
+            $order->update($validated);
+
+            if (! empty($order->customer_email)) {
+                Mail::to($order->customer_email)->send(new OrderStatusUpdatedMail($order, $oldStatus, $newStatus));
+            }
+        }
 
         return to_route('orders.show', $order)->with('success', 'Order status updated successfully.');
     }
